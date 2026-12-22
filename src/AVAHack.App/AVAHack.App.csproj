@@ -8,6 +8,10 @@
     <!-- Avalonia loads XAML by reflection: never trim. -->
     <PublishTrimmed>false</PublishTrimmed>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- The release version, printed when asked for its version (the version option) and put in the macOS bundle's Info.plist. -->
+    <Version>0.2.0</Version>
+    <!-- The .exe's icon on Windows (Explorer, shortcuts, the taskbar). Assets/make-icons.sh makes it from AppIcon.svg. -->
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" />
@@ -21,6 +25,10 @@
     <!-- The sounds tools/make_sounds.py makes, embedded so the single-file build carries them. -->
     <EmbeddedResource Include="Assets\Sounds\*.wav" LogicalName="AVAHack.App.Sounds.%(Filename)%(Extension)" />
     <None Remove="Audio\native\**" />
+    <!-- The window's icon; the SVG sources, the script, the .icns and the PNG stay out of the program's resources. -->
+    <AvaloniaResource Include="Assets\AppIcon.ico" />
+    <!-- What install-desktop writes beside the Linux desktop entry. -->
+    <EmbeddedResource Include="Assets\AppIcon.png" LogicalName="AppIcon.png" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AVAHack.Core\AVAHack.Core.csproj" />

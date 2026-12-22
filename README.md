@@ -162,8 +162,24 @@ dotnet test tests/AVAHack.Core.Tests --filter "BalanceReport|DelveReport" --logg
 
 ## Downloads
 
-Every push to `main` builds self-contained, single-file programs for Windows, macOS and Linux (x64 and ARM).
-They are attached to the [latest pre-release](../../releases/tag/latest). Tags `v*` make proper releases.
+Every push to `main` builds self-contained, single-file programs for Windows, macOS and Linux (x64 and ARM), with
+no .NET to install. They are attached to the [latest pre-release](../../releases/tag/latest). Tags `v*` make proper
+releases. Each one carries the game's icon: a torch-lit passage with a glowing doorway at its end.
+
+- **Windows** (`win-x64`, `win-arm64`, `win-x86`): unzip and run `AVAHack.exe`.
+- **macOS** (`osx-arm64` for Apple silicon, `osx-x64` for Intel): untar and open `AVAHack.app`. It isn't signed
+  with an Apple developer ID, so the first time macOS won't open it: choose **Done**, then open
+  **System Settings › Privacy & Security**, scroll down to the note about AVAHack and click **Open Anyway** (and
+  **Open Anyway** again, with your password). If macOS says instead that the app "is damaged and can't be opened",
+  clear the download mark once in Terminal, in the folder the app is in, then open it:
+  ```bash
+  xattr -dr com.apple.quarantine AVAHack.app
+  ```
+- **Linux** (`linux-x64`, `linux-arm64`, `linux-arm`): untar and run `./AVAHack`. To put it in the app launcher
+  with its icon, run `./AVAHack install-desktop` once (`./AVAHack uninstall-desktop` takes it out; run
+  `install-desktop` again if you move the program).
+
+`AVAHack --version` prints the version.
 
 ## Licence
 

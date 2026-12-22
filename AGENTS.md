@@ -163,6 +163,22 @@ implicit usings, invariant globalization and central package versions. Package v
   App's `SoundTests` fail if a cue the engine raises has no sound, or a sound is never played. Cues never change
   the game: a test plays the same game with and without a listener.
 - **Never trim.** Avalonia loads XAML by reflection, so `PublishTrimmed` stays false.
+- **The icon** is drawn in `src/AVAHack.App/Assets/AppIcon.svg` (and `AppIcon-small.svg`, on a pixel grid for 16
+  to 24 px). `Assets/make-icons.sh` renders them into `AppIcon.ico` (the .exe's `ApplicationIcon`, and every
+  window's `Icon`), `AppIcon.png` and `AppIcon.icns`; commit what it writes. A new window needs
+  `Icon="/Assets/AppIcon.ico"`. On macOS the build (`build.yml`, on a `macos-15` runner; the rest on Linux) puts
+  the program in `AVAHack.app` with `AppIcon.icns` and `packaging/macos/Info.plist`, then `codesign --force --sign -`
+  seals the whole bundle ad hoc and `codesign --verify --deep --strict` checks it; the arm64 build must start there
+  (`--version`). There's no developer ID or notarization, so users click **Open Anyway** in System Settings ›
+  Privacy & Security the first time, with `xattr -dr com.apple.quarantine AVAHack.app` as the fallback (README,
+  `packaging/release-install.md`). On Linux, `install-desktop` (`Desktop/DesktopEntry`, run by `Program` itself)
+  writes `~/.local/share/applications/avahack.desktop` and the PNG; its `StartupWMClass` is the window's X11 class,
+  the assembly name `AVAHack` (a test checks it).
+- **One self-extracting file.** Publish with both `IncludeNativeLibrariesForSelfExtract` and
+  `IncludeAllContentForSelfExtract`: the second makes `AppContext.BaseDirectory` the folder it unpacks to, which is
+  where Silk.NET looks for OpenAL. CI checks OpenAL is packed inside with `tools/check_single_file.py`.
+- **The version** is `<Version>` in `src/AVAHack.App/AVAHack.App.csproj`; `--version` prints it, and the macOS
+  bundle's Info.plist takes it.
 - **Tests never touch the user's folders.** Anything a test writes goes to a temp folder or to the folder in
   `AVAHACK_SHOTS`.
 
@@ -175,5 +191,6 @@ implicit usings, invariant globalization and central package versions. Package v
 ## CI and releases
 
 `.github/workflows/build.yml` runs on every push. It builds, runs the tests, and publishes single-file,
-self-contained builds for eight platforms. Pushes to `main` refresh the rolling `latest` pre-release, and a
-`v*` tag makes a proper release. After a release, it asks the portfolio site to rebuild.
+self-contained builds for eight platforms (macOS on `macos-15`, as a signed `AVAHack.app`; the rest on Linux).
+Pushes to `main` refresh the rolling `latest` pre-release, and a `v*` tag makes a proper release whose notes start
+with `packaging/release-install.md`. After a release, it asks the portfolio site to rebuild.

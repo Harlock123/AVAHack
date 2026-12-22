@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- AppIcon.svg with fewer, heavier shapes, so it still reads at 16 to 24 px. make-icons.sh uses it for those sizes:
+       the passage's walls, its floor and a big lit doorway; no stone courses or torch. -->
+  <defs><clipPath id="tile"><rect x="8" y="8" width="240" height="240" rx="52"/></clipPath></defs>
+  <g clip-path="url(#tile)">
+    <rect x="0" y="0" width="256" height="256" fill="#14110e"/>
+    <path d="M0 256 H256 L176 176 H80 Z" fill="#5a4632"/>
+    <path d="M0 0 L80 80 V176 L0 256 Z" fill="#8a7a66"/>
+    <path d="M256 0 L176 80 V176 L256 256 Z" fill="#5a5248"/>
+    <rect x="80" y="80" width="96" height="96" fill="#2a2420"/>
+    <path d="M96 176 V120 A32 32 0 0 1 160 120 V176 Z" fill="#ffb347"/>
+  </g>
+  <rect x="14" y="14" width="228" height="228" rx="46" fill="none" stroke="#e0af68" stroke-width="12"/>
+</svg>
